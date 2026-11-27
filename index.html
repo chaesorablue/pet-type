@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>댕냥이 성격 테스트 - 우리 집 아이는 어떤 타입?</title>
+<meta name="description" content="보호자가 아이 행동으로 답하는 반려동물 성격 테스트. 강아지·고양이 모두 OK. 질문 12개로 알아보는 우리 집 댕냥이 8가지 성격 유형.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리 집 댕냥이 성격 유형 테스트 🐶🐱">
+<meta property="og:description" content="질문 12개, 1분! 우리 아이 행동으로 답하면 8가지 성격 유형 중 하나가 나와요.">
+<meta property="og:image" content="https://chaesorablue.github.io/pet-type/og.png">
+<meta property="og:url" content="https://chaesorablue.github.io/pet-type/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chaesorablue.github.io/pet-type/og.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* 거실 러그 위: 연한 민트·크림 바탕에 결과 색이 번짐. 질문은 엄지로 누르기 쉬운 큰 버튼 두 개 */
+:root{
+  --bg1:#eefaf3; --bg2:#ffe9cf; --ink:#2f3a33; --muted:#5f6b63; --card:#fffdf8e8;
+  --pick:#2f9e73; --pick-dark:#1f7655; --pick-ink:#fff;
+  --f-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--f-body);color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;
+  min-height:100vh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:0 10px 30px #2f3a3314}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+
+.intro{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;background:#e3efe7}
+.intro h1{font-size:clamp(32px,8.6vw,44px);line-height:1.15}
+.intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.cta{background:var(--pick);color:var(--pick-ink);border:0;border-radius:999px;padding:16px 36px;font-family:var(--f-display);font-size:22px;box-shadow:0 6px 0 var(--pick-dark)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--pick-dark)}
+.meta{font-size:13px;color:var(--muted)}
+
+.bar{height:10px;background:#fff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pick);border-radius:99px;transition:width .3s}
+.qn{font-family:var(--f-display);color:var(--pick-dark);font-size:18px;margin-top:14px}
+.q h2{font-size:clamp(22px,6vw,27px);line-height:1.35;margin:6px 0 18px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;background:#fff;border:2px solid #fff;border-radius:16px;padding:16px 18px;font-size:17px;line-height:1.45;color:var(--ink);box-shadow:0 3px 0 #2f3a331a;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--pick)}
+.opt:active{transform:scale(.98)}
+.back{background:none;border:0;color:var(--muted);font-size:14px;padding:8px 0 0;align-self:flex-start}
+
+.res{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.res .lab{font-size:14px;color:var(--muted)}
+.res .ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block;background:#e3efe7}
+.res .ai{font-size:12px;color:var(--muted)}
+.res h1{font-size:clamp(32px,9vw,44px)}
+.res .one{font-size:18px;line-height:1.55;margin:0;max-width:26em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tags span{background:#fff;border-radius:99px;padding:4px 12px;font-size:14px}
+.sec{display:flex;flex-direction:column}
+.sec h3{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0 0 8px}
+.sec ul{margin:0;padding-left:20px;line-height:1.7;font-size:16px}
+.sec p{margin:0;line-height:1.7;font-size:16px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{background:#fff;border-radius:16px;padding:10px 10px 14px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.m img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:#e3efe7}
+.m .k{font-size:13px;color:var(--muted)}
+.m b{font-family:var(--f-display);font-weight:400;font-size:17px;word-break:keep-all}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share button{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;text-align:center;font-family:var(--f-body)}
+.b1{background:var(--pick-dark);color:#fff}
+.b2{background:#fff;color:var(--ink)}
+.b3{grid-column:1/-1;background:var(--ink);color:#fff}
+.toast{min-height:20px;text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+.more{display:flex;flex-direction:column;gap:10px}
+.more a{display:block;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.5}
+.more a b{display:block;font-size:16px}
+.ad{border:2px dashed #a9cdb9;background:#f7fffa!important}
+.ad small{color:var(--muted)}
+.dex{display:flex;flex-direction:column;gap:10px}
+.dex button{display:flex;gap:12px;align-items:center;background:#fff;border:0;border-radius:14px;padding:10px 12px;text-align:left;color:inherit;width:100%}
+.dex img{width:60px;height:60px;object-fit:cover;border-radius:12px;flex:none;background:#e3efe7}
+.dex b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.dex small{display:block;font-size:14px;color:var(--muted)}
+.foot{text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.foot a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card intro" id="v-intro">
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    <h1>우리 집 댕냥이<br>성격 유형 테스트</h1>
+    <p>강아지도 고양이도 OK! 보호자가 <b>우리 아이 평소 행동</b>으로 답하면<br>8가지 성격 유형 중 하나가 나와요.</p>
+    <button class="cta" id="start" type="button">테스트 시작</button>
+    <div class="meta">질문 12개 · 1분 · 로그인·개인정보 없음</div>
+  </section>
+
+  <section class="card q" id="v-q" hidden>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="qn" id="qn"></div>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button">← 이전 질문</button>
+  </section>
+
+  <div id="v-res" hidden style="display:flex;flex-direction:column;gap:16px">
+    <section class="card res">
+      <div class="lab" id="r-lab">우리 집 아이는</div>
+      <img class="ph" id="r-img" alt="" width="640" height="640">
+      <div class="ai">※ AI로 생성한 이미지예요</div>
+      <h1 id="r-name"></h1>
+      <p class="one" id="r-one"></p>
+      <div class="tags" id="r-tags"></div>
+    </section>
+    <section class="card sec">
+      <h3>이럴 때 딱 우리 아이</h3>
+      <ul id="r-list"></ul>
+    </section>
+    <section class="card sec">
+      <h3>잘 맞는 친구 · 조심할 친구</h3>
+      <div class="match" id="r-match"></div>
+    </section>
+    <section class="card sec">
+      <h3>오늘의 놀이 추천</h3>
+      <p id="r-tip"></p>
+    </section>
+    <section class="card sec">
+      <h3>보호자 메모</h3>
+      <p id="r-care"></p>
+    </section>
+    <section class="card">
+      <div class="share">
+        <button class="b1" id="sh" type="button">결과 공유하기</button>
+        <button class="b2" id="cp" type="button">링크 복사</button>
+        <button class="b2" id="img" type="button">결과 카드 저장</button>
+        <button class="b2" id="again" type="button">다시 하기</button>
+        <button class="b3" id="all" type="button">8가지 유형 전부 보기</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+    <section class="card more">
+      <a href="https://blog.naver.com/jjun0306" target="_blank" rel="noopener"><b>Jo프로의 일상 블로그</b>경제·생활 정보부터 AI 영상까지, 테스트 만든 사람의 블로그</a>
+      <a class="ad" href="https://higgsfield.ai?fpr=junbyoung-cf39f6" target="_blank" rel="noopener sponsored"><b>#광고 우리 아이 사진을 AI 영상으로?</b>사진 한 장으로 AI 영상을 만드는 도구 Higgsfield<br><small>제휴 링크입니다. 가입·구매 시 수수료를 받을 수 있습니다.</small></a>
+    </section>
+  </div>
+
+  <section class="card sec" id="v-all" hidden>
+    <h3>댕냥이 성격 8유형 도감</h3>
+    <div class="dex" id="all-list"></div>
+    <button class="back" id="all-back" type="button">← 돌아가기</button>
+  </section>
+
+  <div class="foot">재미로 보는 테스트예요. 답변은 어디에도 저장되지 않아요.<br>행동이 갑자기 달라졌다면 성격보다 건강 신호일 수 있으니 동물병원에 물어봐 주세요. 사진은 AI로 만들었어요.<br>만든 사람 <a href="https://chaesorablue.github.io/" target="_blank" rel="noopener">Jo프로</a></div>
+</div>
+
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+
+<script>
+/* 세 축: 에너지(E 활발 / C 느긋), 거리(T 껌딱지 / I 도도), 호기심(N 탐험 / R 신중·루틴). 각 축 첫 질문은 1.5점이라 동점이 없음 */
+const Q = [
+  {ax:0,t:"장난감을 흔들어 주면 우리 아이는?",a:"끝날 때까지 쫓아다니며 우다다",b:"몇 번 툭툭 건드리다 그대로 드러눕는다"},
+  {ax:1,t:"보호자가 외출했다가 현관문을 열면?",a:"이미 문 앞에서 기다리고 있다",b:"부르면 그제야 천천히 나온다 (안 나올 때도…)"},
+  {ax:2,t:"택배 상자나 새 물건이 집에 들어왔다.",a:"바로 냄새 맡고, 들어가 보고, 깔고 앉는다",b:"멀찍이서 한참 지켜본 다음에야 다가온다"},
+  {ax:0,t:"하루 대부분을 어떻게 보낼까?",a:"집 안 곳곳 순찰하고 노는 게 하루 일과",b:"햇볕 드는 자리에서 꿀잠이 하루 일과"},
+  {ax:1,t:"보호자가 화장실에 들어가면?",a:"문 앞에서 기다리거나 따라 들어온다",b:"관심 없음, 하던 일 계속한다"},
+  {ax:2,t:"처음 가 보는 장소(친구 집·펫카페 등)에 가면?",a:"구석구석 탐색하느라 바쁘다",b:"보호자 곁에 딱 붙어 상황부터 살핀다"},
+  {ax:0,t:"놀이나 산책이 끝날 때 우리 아이는?",a:"“벌써 끝?” 하는 눈으로 더 하자고 조른다",b:"집에 오자마자 물 한 모금 마시고 바로 뻗는다"},
+  {ax:1,t:"쓰다듬어 주면?",a:"배를 보이거나 몸을 기대며 더 해 달라 한다",b:"잠깐은 괜찮지만 곧 쓱 자리를 옮긴다"},
+  {ax:2,t:"간식이나 사료 맛을 새로 바꿔 주면?",a:"새로운 맛 대환영, 일단 먹고 본다",b:"냄새만 맡고 먹던 걸 찾는다"},
+  {ax:0,t:"밤이 되면 우리 집 풍경은?",a:"갑자기 시작되는 한밤의 운동회",b:"정해진 자리에서 일찍부터 쿨쿨"},
+  {ax:1,t:"잘 때 우리 아이 자리는?",a:"무조건 보호자 옆, 몸 한 군데는 붙이고 잔다",b:"자기만의 자리가 따로 있다"},
+  {ax:2,t:"밥 시간이 조금 늦어지면?",a:"딱히 신경 안 쓰고 다른 재밋거리를 찾는다",b:"정확한 시간에 와서 빤히 쳐다본다 (살아 있는 알람)"},
+];
+const T = {
+  ETN:{k:"party",n:"파티 반장형",c:["#fff0c9","#ffb877"],one:"온 집안을 무대로 쓰는 분위기 메이커. 우리 집 웃음은 이 아이 담당이에요.",tags:["에너자이저","인싸","리액션왕"],
+    l:["손님이 오면 누구보다 먼저 달려가 인사해요.","새 장난감이 생기면 하루 종일 그것만 물고 다녀요.","보호자가 웃으면 덩달아 더 신나서 날뛰어요."],
+    tip:"새 장난감 대신 상자·종이컵·수건으로 만든 ‘보물찾기’ 놀이를 해 보세요. 탐험과 운동을 한 번에 채워 줘요.",
+    care:"신나면 흥분이 쉽게 올라가요. 놀이 중간중간 ‘잠깐 멈춤’ 시간을 넣어 주면 차분해지는 연습이 돼요."},
+  ETR:{k:"guard",n:"다정 경호원형",c:["#fde6d2","#e99e74"],one:"정해진 시간마다 보호자 곁을 지키는 든든한 동반자. 한결같은 사랑꾼이에요.",tags:["한결같음","사랑꾼","루틴러버"],
+    l:["산책·놀이 시간을 시계보다 정확히 알아요.","보호자 발소리만 듣고도 현관으로 달려가요.","늘 하던 코스, 늘 하던 놀이를 제일 좋아해요."],
+    tip:"늘 하던 놀이에 작은 변화 하나만! 공 던지기 방향을 바꾸거나 간식을 숨겨 두면 새 재미가 생겨요.",
+    care:"루틴이 깨지면 불안해할 수 있어요. 이사·여행처럼 큰 변화가 있을 땐 익숙한 담요나 장난감을 꼭 챙겨 주세요."},
+  EIN:{k:"explorer",n:"자유 탐험가형",c:["#e3f4ff","#8fc3e8"],one:"오늘도 새로운 걸 찾아 떠나는 모험가. 쿨해 보여도 은근 보호자를 챙겨요.",tags:["모험가","마이웨이","호기심대장"],
+    l:["처음 보는 물건은 일단 직접 확인해야 해요.","혼자서도 잘 놀고, 부르면 ‘잠깐만’ 하는 표정을 지어요.","높은 곳·좁은 곳·새로운 곳을 좋아해요."],
+    tip:"노즈워크 매트나 퍼즐 장난감처럼 스스로 풀어 보는 놀이가 딱이에요. 다 풀면 크게 칭찬해 주세요.",
+    care:"호기심이 많아 작은 물건을 삼키거나 위험한 곳에 올라갈 수 있어요. 끈·비닐·약은 꼭 치워 두세요."},
+  EIR:{k:"patrol",n:"동네 순찰대장형",c:["#eef3dc","#b6c77a"],one:"우리 집 구석구석을 지키는 성실한 순찰대장. 할 일은 확실히 하는 타입이에요.",tags:["책임감","성실함","순찰중"],
+    l:["창밖이나 현관 소리에 제일 먼저 반응해요.","정해진 자리, 정해진 길을 매일 같은 순서로 돌아요.","애교는 짧고 굵게, 할 일이 끝나면 혼자 쉬어요."],
+    tip:"창가에 앉을 자리나 ‘우리 집 전망대’를 만들어 주세요. 바깥 구경만으로도 하루 순찰이 즐거워져요.",
+    care:"바깥 소리에 예민할 수 있어요. 짖음·울음이 잦다면 혼내기보다 자리를 옮겨 주거나 소리를 줄여 주는 게 좋아요."},
+  CTN:{k:"mochi",n:"말랑 애교쟁이형",c:["#ffeef3","#f4b3c6"],one:"느긋하고 말랑한 사랑 덩어리. 옆에만 있어도 마음이 몽글몽글해져요.",tags:["애교쟁이","몽글몽글","순둥이"],
+    l:["처음 보는 사람에게도 금방 몸을 맡겨요.","보호자 무릎이나 옆자리가 제일 좋은 침대예요.","격한 놀이보다 쓰담쓰담과 간식을 더 좋아해요."],
+    tip:"손 냄새 맡기 놀이나 빗질 시간을 놀이처럼 만들어 보세요. 몸도 마음도 같이 편안해져요.",
+    care:"순해서 불편해도 티를 덜 낼 수 있어요. 밥 양·화장실·움직임이 평소와 다르면 빨리 살펴봐 주세요."},
+  CTR:{k:"sofa",n:"소파 껌딱지형",c:["#f3efff","#bdb2ea"],one:"늘 같은 자리에서 보호자를 기다리는 포근한 단짝. 조용한 사랑이 깊어요.",tags:["껌딱지","포근함","집순이집돌이"],
+    l:["소파의 ‘내 자리’가 정해져 있어요.","보호자가 움직이면 조용히 따라와 옆에 다시 누워요.","시끌벅적한 날보다 평범한 하루를 좋아해요."],
+    tip:"잠들기 전 5분, 같은 자리에서 쓰다듬어 주는 ‘하루 마무리 루틴’을 만들어 주세요.",
+    care:"혼자 있는 시간이 길면 외로움을 많이 타요. 오래 외출할 땐 보호자 냄새가 밴 옷이나 담요를 두고 가 주세요."},
+  CIN:{k:"watcher",n:"조용한 관찰자형",c:["#e6f4ef","#8cc5ae"],one:"멀리서 다 보고 있는 영리한 관찰자. 조용하지만 모르는 게 없어요.",tags:["관찰력","영리함","조용한천재"],
+    l:["새로운 게 생기면 한참 지켜본 뒤 혼자 확인해요.","문 여는 법, 간식 있는 곳을 금방 알아내요.","보호자 기분 변화를 누구보다 빨리 눈치채요."],
+    tip:"간식을 컵 아래 숨기고 맞히게 하는 ‘야바위’ 놀이를 해 보세요. 머리 쓰는 놀이를 정말 좋아해요.",
+    care:"스트레스를 조용히 참는 편이에요. 숨는 시간이 갑자기 늘었다면 환경 변화나 건강을 살펴봐 주세요."},
+  CIR:{k:"boss",n:"도도한 집주인형",c:["#fff3dc","#e5b66d"],one:"이 집의 진짜 주인은 바로 나. 취향 확실하고 내 공간을 사랑하는 품격파예요.",tags:["도도함","취향확고","집주인"],
+    l:["좋아하는 자리·담요·그릇이 정해져 있어요.","애교는 내가 원할 때만, 대신 하면 확실하게 해요.","익숙한 사람과 익숙한 하루가 제일 편해요."],
+    tip:"억지로 안기보다 아이가 먼저 다가올 때까지 기다려 주세요. ‘먼저 와 주는 순간’이 이 아이의 최고 애교예요.",
+    care:"환경 변화에 예민해요. 가구 배치나 사료를 바꿀 땐 조금씩 천천히 바꿔 주세요."},
+};
+const BEST = {ETN:"CTN",CTN:"ETN",ETR:"CTR",CTR:"ETR",EIN:"EIR",EIR:"EIN",CIN:"CIR",CIR:"CIN"};
+const WORST = {ETN:"CIR",CIR:"ETN",ETR:"CIN",CIN:"ETR",EIN:"CTR",CTR:"EIN",EIR:"CTN",CTN:"EIR"};
+const AX = [["E","C"],["T","I"],["N","R"]];
+const byK = Object.fromEntries(Object.entries(T).map(([code,v])=>[v.k,code]));
+const $ = id => document.getElementById(id);
+const pic = r => `${r.k}.jpg`;
+const URL0 = "https://chaesorablue.github.io/pet-type/";
+const BG0 = ["#eefaf3","#ffe9cf"];
+let i = 0, ans = [], cur = null, myCode = null;
+
+function show(v){ ["v-intro","v-q","v-res","v-all"].forEach(x=>$(x).hidden = x!==v); scrollTo({top:0,behavior:"smooth"}); }
+function bg(c){ const s = document.documentElement.style; s.setProperty("--bg1", c[0]); s.setProperty("--bg2", c[1]); }
+
+function ask(){
+  const q = Q[i];
+  $("prog").style.width = (i/Q.length*100)+"%";
+  $("qn").textContent = `Q${i+1} / ${Q.length}`;
+  $("qt").textContent = q.t;
+  $("opts").innerHTML = "";
+  [["a",q.a],["b",q.b]].forEach(([k,txt])=>{
+    const b = document.createElement("button"); b.className="opt"; b.type="button"; b.id=`opt-${k}`; b.textContent = txt;
+    b.onclick = () => { ans[i] = k; i++; i < Q.length ? ask() : finish(); };
+    $("opts").appendChild(b);
+  });
+  $("back").hidden = i===0;
+}
+function finish(){
+  const sc = [0,0,0];
+  Q.forEach((q,n)=>{ const w = n<3 ? 1.5 : 1; sc[q.ax] += ans[n]==="a" ? w : -w; });
+  const code = sc.map((s,n)=>AX[n][s>0?0:1]).join("");
+  myCode = code;
+  history.replaceState(null,"","#"+T[code].k);
+  result(code, "mine");
+}
+function result(code, from){
+  cur = code; const r = T[code];
+  bg(r.c);
+  $("r-lab").textContent = from==="mine" ? "우리 집 아이는" : from==="dex" ? "댕냥이 성격 도감" : "친구네 아이는";
+  $("r-img").src = pic(r); $("r-img").alt = `${r.n} 강아지와 고양이 AI 이미지`;
+  $("r-name").textContent = r.n; $("r-one").textContent = r.one;
+  $("r-tags").innerHTML = r.tags.map(t=>`<span>#${t}</span>`).join("");
+  $("r-list").innerHTML = r.l.map(t=>`<li>${t}</li>`).join("");
+  const b = T[BEST[code]], w = T[WORST[code]];
+  $("r-match").innerHTML = `<div class="m"><span class="k">찰떡 친구</span><img src="${pic(b)}" alt="" loading="lazy"><b>${b.n}</b></div><div class="m"><span class="k">천천히 친해지기</span><img src="${pic(w)}" alt="" loading="lazy"><b>${w.n}</b></div>`;
+  $("r-tip").textContent = r.tip;
+  $("r-care").textContent = r.care;
+  $("again").textContent = myCode ? "다시 하기" : "우리 아이도 해 보기";
+  show("v-res");
+}
+
+function toast(t){ $("toast").textContent = t; setTimeout(()=>{ if($("toast").textContent===t) $("toast").textContent=""; }, 2500); }
+function shareUrl(){ return URL0 + "#" + T[cur].k; }
+function shareText(){ return cur===myCode ? `우리 집 댕냥이는 ${T[cur].n}! 너네 아이는 어떤 타입이야?` : `댕냥이 성격 테스트, 우리 아이는 ${T[cur].n}일까? 너도 해 봐!`; }
+async function copy(){
+  try { await navigator.clipboard.writeText(shareText()+"\n"+shareUrl()); toast("링크를 복사했어요. 친구에게 붙여 넣어 보세요!"); }
+  catch(e){ prompt("이 링크를 복사하세요", shareUrl()); }
+}
+
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = "", lines = [];
+  for (const w of text.split(" ")){ const test = line ? line+" "+w : w; if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test; }
+  lines.push(line); lines.forEach((l,n)=>ctx.fillText(l, x, y+n*lh)); return lines.length;
+}
+function loadImg(src){ return new Promise((ok,no)=>{ const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = src; }); }
+async function card(){
+  await document.fonts.ready;
+  const r = T[cur], cv = $("cv"), ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,1080,1350); g.addColorStop(0,r.c[0]); g.addColorStop(1,r.c[1]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle = "rgba(255,253,248,.92)"; ctx.beginPath(); ctx.roundRect(60,60,960,1230,56); ctx.fill();
+  ctx.textAlign = "center"; ctx.fillStyle = "#5f6b63"; ctx.font = "40px Jua, sans-serif";
+  ctx.fillText(cur===myCode ? "우리 집 댕냥이는" : "댕냥이 성격 유형 테스트", 540, 140);
+  try {
+    const m = await loadImg(pic(r));
+    ctx.save(); ctx.beginPath(); ctx.roundRect(270,175,540,540,40); ctx.clip(); ctx.drawImage(m,270,175,540,540); ctx.restore();
+  } catch(e){}
+  ctx.fillStyle = "#2f3a33"; ctx.font = "88px Jua, sans-serif"; ctx.fillText(r.n, 540, 820);
+  ctx.font = "40px 'Gowun Dodum', sans-serif";
+  const n = wrapText(ctx, r.one, 540, 890, 840, 58);
+  ctx.font = "36px 'Gowun Dodum', sans-serif"; ctx.fillStyle = "#1f7655";
+  ctx.fillText(r.tags.map(t=>"#"+t).join("  "), 540, 900 + n*58 + 24);
+  ctx.fillStyle = "#5f6b63"; ctx.font = "36px Jua, sans-serif";
+  ctx.fillText(`찰떡 친구 ${T[BEST[cur]].n}`, 540, 1160);
+  ctx.font = "28px 'Gowun Dodum', sans-serif"; ctx.fillText("댕냥이 성격 테스트 · chaesorablue.github.io/pet-type", 540, 1225);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+async function saveImg(){
+  const blob = await card(), name = `댕냥이테스트_${T[cur].n}.png`;
+  const file = new File([blob], name, {type:"image/png"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], text: shareText()+" "+shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000); toast("결과 카드를 저장했어요.");
+}
+async function share(){
+  if (navigator.share) { try { await navigator.share({title:"댕냥이 성격 유형 테스트", text:shareText(), url:shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; } }
+  copy();
+}
+function all(){
+  $("all-list").innerHTML = Object.entries(T).map(([code,r])=>
+    `<button type="button" data-code="${code}"><img src="${pic(r)}" alt="" loading="lazy"><span><b>${r.n}</b><small>${r.tags.map(t=>"#"+t).join(" ")}</small></span></button>`).join("");
+  $("all-list").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const c = b.dataset.code; history.replaceState(null,"","#"+T[c].k); result(c, c===myCode ? "mine" : "dex");
+  });
+  show("v-all");
+}
+
+$("mosaic").innerHTML = Object.values(T).map(r=>`<img src="${pic(r)}" alt="">`).join("");
+$("start").onclick = () => { i = 0; ans = []; show("v-q"); ask(); };
+$("back").onclick = () => { if (i>0){ i--; ask(); } };
+$("again").onclick = () => { history.replaceState(null,"",location.pathname); bg(BG0); i=0; ans=[]; show("v-q"); ask(); };
+$("cp").onclick = copy; $("sh").onclick = share; $("img").onclick = saveImg; $("all").onclick = all;
+$("all-back").onclick = () => cur ? show("v-res") : show("v-intro");
+function route(){
+  const code = byK[location.hash.slice(1)];
+  if (code) result(code, code===myCode ? "mine" : "friend");
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
